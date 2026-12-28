@@ -1,0 +1,7 @@
+<view class="container">
+  <view class="page-title">团长佣金结算</view>
+  <view class="card placeholder-card">
+    <text class="placeholder-text">结算页待实现</text>
+    <text class="muted">团长月度阶梯佣金结算功能开发中，敬请期待。</text>
+  </view>
+</view>

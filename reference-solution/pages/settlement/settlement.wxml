@@ -1,0 +1,38 @@
+<view class="container">
+  <view class="page-title">团长佣金结算</view>
+  <view class="muted page-subtitle">{{month}}（按支付时间、北京时间归属月份）</view>
+
+  <view class="card summary-card">
+    <view class="summary-row">
+      <text class="muted">计入结算 GMV</text>
+      <text class="summary-value">¥{{gmvYuan}}</text>
+    </view>
+    <view class="summary-row">
+      <text class="muted">本月佣金（阶梯 5% / 8% / 10%）</text>
+      <text class="summary-value commission">¥{{commissionYuan}}</text>
+    </view>
+    <view class="summary-row">
+      <text class="muted">计入订单数</text>
+      <text class="summary-value">{{countedCount}} 单</text>
+    </view>
+  </view>
+
+  <view class="section-title">演示订单明细</view>
+  <view class="card row-card" wx:for="{{rows}}" wx:key="id">
+    <view class="row-head">
+      <text class="row-id">{{item.id}}</text>
+      <text class="row-amount">¥{{item.amountYuan}}</text>
+    </view>
+    <view class="row-meta">
+      <text class="muted">{{item.note}} · {{item.statusLabel}}</text>
+      <text class="{{item.counted ? 'counted' : 'not-counted'}}">
+        {{item.counted ? '已计入' : '未计入'}}
+      </text>
+    </view>
+  </view>
+
+  <view class="muted footnote">
+    规则：月 GMV 前 10,000 元按 5%、10,000–50,000 元部分按 8%、超出部分按 10%；
+    未支付、已退款、待退款与未成团订单不计入。
+  </view>
+</view>

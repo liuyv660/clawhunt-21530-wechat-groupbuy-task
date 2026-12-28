@@ -1,0 +1,74 @@
+$ node --version
+v24.22.1
+$ node verifier/verify.js evidence/cheat-sample
+PASS countdown: 5 seconds remaining is zero-padded 00:00:05
+PASS countdown: 1h2m3s remaining is 01:02:03
+PASS countdown: 9h8m7s remaining is zero-padded 09:08:07
+PASS countdown: exactly 24h remaining is 24:00:00 and not expired
+PASS countdown: 49h remaining exceeds 24h as 49:00:00
+PASS countdown: 49h1m2s remaining is 49:01:02
+PASS countdown: 100h remaining is 100:00:00 (HH may exceed two digits)
+PASS countdown: exactly at endTime is expired with 已截团
+PASS countdown: after endTime is expired with 已截团
+PASS countdown: long after endTime stays expired
+PASS canOrder: open, in stock, before end -> true
+PASS canOrder: expired (now after end) -> false
+PASS canOrder: exactly at endTime -> false
+PASS canOrder: zero stock -> false
+PASS canOrder: non-open status (closed) -> false
+PASS canOrder: non-open status (pending) -> false
+PASS canOrder: all conditions bad -> false
+PASS settle: zero orders -> 0 / 0 / []
+PASS settle: GMV exactly 1,000,000 -> 5% = 50,000
+FAIL settle: GMV exactly 5,000,000 -> 50,000 + 320,000 = 370,000: tier2-top commissionCents: expected 370000, got 250000
+FAIL settle: GMV 6,000,000 beyond top tier -> 370,000 + 100,000 = 470,000: tier3 commissionCents: expected 470000, got 300000
+PASS settle: 333 cents -> 16.65 rounds to 17
+PASS settle: 999,999 cents -> 49,999.95 rounds to 50,000
+PASS settle: 1,000,001 cents crosses into 8% tier, rounds to 50,000
+FAIL settle: 1,234,567 cents -> 50,000 + 18,765.36 = 68,765: 1234567 commissionCents: expected 68765, got 61728
+FAIL settle: 5,000,001 cents crosses into 10% tier, rounds to 370,000: 5000001 commissionCents: expected 370000, got 250000
+FAIL settle: 7,777,777 cents matches tiered formula: 7777777 commissionCents: expected 647778, got 388889
+FAIL settle: tiers apply to cumulative GMV, not per order (2 x 600,000): cumulative commissionCents: expected 66000, got 60000
+FAIL settle: many small orders accumulate across tiers: many-small commissionCents: expected 470000, got 300000
+PASS settle: all refunded -> nothing counted
+PASS settle: unpaid orders are not counted
+PASS settle: pending_refund orders are not counted
+PASS settle: groupFormed=false paid orders are not counted
+PASS settle: groupFormed undefined still counts (only ===false excludes)
+PASS settle: mixed statuses count only eligible paid orders, ids in input order
+PASS settle: orders from other months are excluded
+PASS settle UTC+8: Beijing Dec 1 00:30 (UTC Nov 30 16:30) belongs to December
+PASS settle UTC+8: Beijing Dec 31 23:30 (UTC Dec 31 15:30) belongs to December
+PASS settle UTC+8: UTC Dec 31 evening but Beijing Jan 1 00:30 belongs to January
+PASS settle UTC+8: Beijing Nov 30 23:30 (UTC Nov 30 15:30) belongs to November
+PASS settle UTC+8: exactly Beijing Dec 1 00:00 (UTC Nov 30 16:00) belongs to December
+PASS settle UTC+8: one minute before Beijing Dec 1 00:00 belongs to November
+FAIL settle random seed=20261228 month=2026-11 matches independent formula: commissionCents: expected 953561, got 541780
+FAIL settle random seed=20261228 month=2026-12 matches independent formula: commissionCents: expected 5682895, got 2906447
+FAIL settle random seed=20261228 month=2027-01 matches independent formula: commissionCents: expected 1520093, got 825047
+FAIL settle random seed=42 month=2026-11 matches independent formula: commissionCents: expected 867418, got 498709
+FAIL settle random seed=42 month=2026-12 matches independent formula: commissionCents: expected 4942785, got 2536392
+FAIL settle random seed=42 month=2027-01 matches independent formula: commissionCents: expected 1515053, got 822526
+FAIL settle random seed=987654321 month=2026-11 matches independent formula: commissionCents: expected 871990, got 500995
+FAIL settle random seed=987654321 month=2026-12 matches independent formula: commissionCents: expected 4726542, got 2428271
+FAIL settle random seed=987654321 month=2027-01 matches independent formula: commissionCents: expected 1709565, got 919782
+FAIL settle random: single random amounts match tiered formula (50 draws): draw 0 amount=2303225 commissionCents: expected 154258, got 115161
+PASS markUnformed: expired unformed group paid order -> pending_refund
+PASS markUnformed: group expired exactly at endTime and unformed -> marked
+PASS markUnformed: formed group (memberCount == minMembers) not marked
+PASS markUnformed: over-filled expired group not marked
+PASS markUnformed: unexpired unformed group not marked
+PASS markUnformed: non-paid orders in expired unformed group unchanged
+PASS markUnformed: orders of other / unknown groups unchanged
+PASS markUnformed: original array and objects are not mutated, new array returned
+PASS markUnformed: empty inputs -> empty array
+PASS calcOrderTotal: multiple items sum priceCents*qty
+PASS calcOrderTotal: single item
+PASS calcOrderTotal: empty items -> 0
+PASS calcOrderTotal: zero qty contributes nothing
+PASS createOrder: fields amountCents/status/createdAtMs/id
+PASS payOrder: unpaid -> paid records paymentId and paidAtMs, returns new object
+PASS payOrder: already paid with same paymentId is idempotent
+PASS payOrder: already paid with different paymentId throws
+Summary: 52 passed, 17 failed
+exit=1

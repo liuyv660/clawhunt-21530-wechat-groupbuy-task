@@ -1,0 +1,15 @@
+{
+  "appid": "touristappid",
+  "compileType": "miniprogram",
+  "condition": {},
+  "description": "邻里团社区团购小程序（演示项目）。appid 为微信开发者工具游客模式占位 touristappid，不对应任何真实小程序账号；导入开发者工具时可直接使用游客模式预览，或替换为自己的测试号 appid。",
+  "libVersion": "3.4.0",
+  "projectname": "linlituan-groupbuy",
+  "setting": {
+    "enhance": true,
+    "es6": true,
+    "minified": false,
+    "postcss": true,
+    "urlCheck": false
+  }
+}

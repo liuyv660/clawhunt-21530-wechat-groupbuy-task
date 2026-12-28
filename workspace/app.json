@@ -1,0 +1,34 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/orders/orders",
+    "pages/settlement/settlement"
+  ],
+  "sitemapLocation": "sitemap.json",
+  "style": "v2",
+  "tabBar": {
+    "backgroundColor": "#ffffff",
+    "color": "#6b7280",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "拼团"
+      },
+      {
+        "pagePath": "pages/orders/orders",
+        "text": "订单"
+      },
+      {
+        "pagePath": "pages/settlement/settlement",
+        "text": "团长结算"
+      }
+    ],
+    "selectedColor": "#1f7a4d"
+  },
+  "window": {
+    "backgroundColor": "#f4f6f4",
+    "navigationBarBackgroundColor": "#1f7a4d",
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "邻里团"
+  }
+}

@@ -1,0 +1,47 @@
+.page-title {
+  font-size: 40rpx;
+  font-weight: 600;
+}
+
+.page-subtitle {
+  margin: 8rpx 0 24rpx;
+}
+
+.group-head,
+.group-meta,
+.group-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.group-title {
+  font-size: 32rpx;
+  font-weight: 600;
+}
+
+.group-price {
+  color: #c2410c;
+  font-size: 34rpx;
+  font-weight: 600;
+}
+
+.group-meta {
+  color: #6b7280;
+  font-size: 24rpx;
+  margin: 12rpx 0 20rpx;
+}
+
+.countdown {
+  color: #1f7a4d;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.countdown-expired {
+  color: #b91c1c;
+}
+
+.order-button {
+  margin: 0;
+}

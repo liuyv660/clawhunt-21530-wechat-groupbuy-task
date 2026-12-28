@@ -1,0 +1,28 @@
+<view class="container">
+  <view class="page-title">今日拼团</view>
+  <view class="muted page-subtitle">截团前参团，成团后统一配送到自提点。</view>
+
+  <view class="card group-card" wx:for="{{groups}}" wx:key="id">
+    <view class="group-head">
+      <text class="group-title">{{item.title}}</text>
+      <text class="group-price">¥{{item.priceYuan}}</text>
+    </view>
+    <view class="group-meta">
+      <text>已参团 {{item.memberCount}} 人 · {{item.minMembers}} 人成团</text>
+      <text>库存 {{item.stock}}</text>
+    </view>
+    <view class="group-foot">
+      <text class="countdown {{item.expired ? 'countdown-expired' : ''}}">
+        {{item.expired ? item.countdownText : '距截团 ' + item.countdownText}}
+      </text>
+      <button
+        class="order-button"
+        size="mini"
+        type="primary"
+        disabled="{{!item.orderable}}"
+        data-id="{{item.id}}"
+        bindtap="onOrderTap"
+      >{{item.buttonText}}</button>
+    </view>
+  </view>
+</view>
